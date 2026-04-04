@@ -37,13 +37,37 @@ BattleManager.startAction = function(){
     const action = subject ? subject.currentAction() : null;
     const item = action ? action.item() : null;
 
-    
-
     if(subject && item && DataManager.isSkill(item)){
         alert(`${subject.name()} utilise la compétence ${item.id}`);
     }
 
     KE_BattleManager.prototype.startAction.call(this);
+}
+
+// =============================================================================
+// Game Actor
+// =============================================================================
+
+function KE_Game_Actor(){
+    this.initialize(...arguments);
+}
+
+KE_Game_Actor.prototype.addDuplicateActor = function(){
+    const duplicatedSlot = this.nextAvailableActor();
+
+    $gameMessage.add("Next slot available is: "+duplicatedSlot);
+}
+
+KE_Game_Actor.prototype.nextAvailableActor = function(){
+    const actors = $dataActors;
+
+    for(let i = 1; i <= actors.length; i++){
+        if(actors[i]){
+            if(actors[i].name == ""){
+                return actors[i].id
+            }
+        }
+    }
 }
 
 // =============================================================================
@@ -151,13 +175,13 @@ KE_Scene_Map.prototype.customUpdate = function(){
 }
 
 KE_Scene_Map.prototype.playerGenderSprite = function(){
-    let genreBool = $gameVariables.value(2);
+    // let genreBool = $gameVariables.value(2);
     
-    if(genreBool == 0){
-        $gamePlayer.setImage("hero_f", 0);
-    }else if(genre_bool == 1){
-        $gamePlayer.setImage("hero_f", 1);
-    }
+    // if(genreBool == 0){
+    //     $gamePlayer.setImage("hero_f", 0);
+    // }else if(genre_bool == 1){
+    //     $gamePlayer.setImage("hero_f", 1);
+    // }
 }
 
 // =============================================================================
