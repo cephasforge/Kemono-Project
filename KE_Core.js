@@ -31,43 +31,12 @@ KE_BattleManager.prototype.startBattle = BattleManager.startBattle;
 KE_BattleManager.prototype.startTurn = BattleManager.startTurn;
 KE_BattleManager.prototype.startAction = BattleManager.startAction;
 
-BattleManager.startAction = function(){
-
-    const subject = this._subject;
-    const action = subject ? subject.currentAction() : null;
-    const item = action ? action.item() : null;
-
-    if(subject && item && DataManager.isSkill(item)){
-        alert(`${subject.name()} utilise la compétence ${item.id}`);
-    }
-
-    KE_BattleManager.prototype.startAction.call(this);
-}
-
 // =============================================================================
 // Game Actor
 // =============================================================================
 
 function KE_Game_Actor(){
     this.initialize(...arguments);
-}
-
-KE_Game_Actor.prototype.addDuplicateActor = function(){
-    const duplicatedSlot = this.nextAvailableActor();
-
-    $gameMessage.add("Next slot available is: "+duplicatedSlot);
-}
-
-KE_Game_Actor.prototype.nextAvailableActor = function(){
-    const actors = $dataActors;
-
-    for(let i = 1; i <= actors.length; i++){
-        if(actors[i]){
-            if(actors[i].name == ""){
-                return actors[i].id
-            }
-        }
-    }
 }
 
 // =============================================================================
